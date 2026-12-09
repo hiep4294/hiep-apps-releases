@@ -1,0 +1,5 @@
+const fs=require("fs"),assert=require("assert"),{normalize,matches}=require("./catalog.js"),data=JSON.parse(fs.readFileSync(__dirname+"/catalog.json","utf8"));
+assert.equal(data.apps.length,99);assert.equal(normalize("ĐIỆN trở"),"dien tro");
+const r={category:"Điện tử & kỹ thuật",kind:"offline",search:"071 Mạng điện trở com.hiepapps.resistornetwork"};
+assert(matches(r,"dien tro","",""));assert(matches(r,"071","","offline"));assert(!matches(r,"072","",""));assert(!matches(r,"dien","Gia đình & đời sống",""));assert(!matches(r,"dien","","network"));assert(matches(r,"","",""));assert.equal(data.apps.filter(a=>a.kind==="network").length,2);assert.equal(data.apps.filter(a=>a.kind==="offline").length,97);assert.equal(new Set(data.apps.map(a=>a.url)).size,99);assert(data.apps.every(a=>/^[0-9a-f]{64}$/.test(a.sha256)&&a.url.startsWith("https://github.com/hiep4294/hiep-apps-releases/releases/download/")));
+console.log("CATALOG_FILTER_PASS=12");
